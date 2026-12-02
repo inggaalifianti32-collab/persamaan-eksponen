@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eksponen Quest: Misi Penjelajah Pangkat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-space: #070b19;
+      --neon-cyan: #22d3ee;
+      --neon-purple: #a855f7;
+      --neon-amber: #fbbf24;
+      --neon-emerald: #10b981;
+      --neon-rose: #f43f5e;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-space);
+      color: #f8fafc;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(34, 211, 238, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, #0d142c 0%, #050814 100%);
+      min-height: 100vh;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Animasi Bintang Latar Belakang */
+    .stars-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: 
+        radial-gradient(1.5px 1.5px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 80px 120px, #a5f3fc, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 190px 60px, #e9d5ff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 270px 190px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 340px 90px, #fde68a, rgba(0,0,0,0));
+      background-size: 400px 250px;
+      animation: twinkle 8s linear infinite;
+      opacity: 0.65;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.55; transform: translateY(0px); }
+      50% { opacity: 0.9; transform: translateY(-6px); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .animate-shake {
+      animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Glassmorphism Sci-Fi Card */
+    .sci-card {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      box-shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .sci-btn {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .sci-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .sci-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    /* Styling Matematika Rapih */
+    .math-expr {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.15rem;
+    }
+
+    .math-expr sup {
+      font-size: 0.72em;
+      line-height: 1;
+      vertical-align: super;
+      margin-left: 1px;
+      color: #67e8f9;
+      font-weight: 800;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.85em;
+      line-height: 1.05;
+    }
+
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px 1px 4px;
+    }
+
+    .frac > span:last-child {
+      padding: 1px 4px 0 4px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(56, 189, 248, 0.6);
+    }
+  </style>
+</head>
+<body class="selection:bg-cyan-400 selection:text-slate-950">
+  <div class="stars-bg"></div>
+
+  <!-- HEADER / HUD BAR -->
+  <header class="relative z-20 max-w-5xl mx-auto px-4 pt-4 pb-2">
+    <div class="sci-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Judul Mini -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="confirmReturnHome()">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center text-xl shadow-lg shadow-cyan-500/25">
+          🚀
+        </div>
+        <div>
+          <h1 class="font-display text-base sm:text-lg font-bold tracking-wide bg-gradient-to-r from-cyan-300 via-sky-200 to-purple-300 bg-clip-text text-transparent">
+            EKSPONEN QUEST
+          </h1>
+          <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Misi Penjelajah Pangkat • Kelas 10</p>
+        </div>
+      </div>
+
+      <!-- Status Pemain (Muncul saat bermain) -->
+      <div id="hud-stats" class="hidden flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Nyawa / Shield -->
+        <div class="flex items-center gap-1.5 bg-slate-900/90 border border-rose-500/30 px-3 py-1.5 rounded-xl" title="Energi Perisai (Nyawa)">
+          <span class="text-xs font-bold text-rose-300 uppercase tracking-wider hidden md:inline">Perisai:</span>
+          <div id="hud-lives" class="flex items-center gap-1 text-base">
+            <span>🛡️</span><span>🛡️</span><span>🛡️</span>
+          </div>
+        </div>
+
+        <!-- Skor -->
+        <div class="flex items-center gap-1.5 bg-slate-900/90 border border-amber-400/30 px-3 py-1.5 rounded-xl">
+          <span class="text-amber-400 text-sm">⚡</span>
+          <span class="text-xs text-slate-400 hidden sm:inline">Skor:</span>
+          <span id="hud-score" class="font-display font-bold text-amber-300 text-sm sm:text-base">0</span>
+        </div>
+
+        <!-- Combo Streak -->
+        <div id="hud-combo-badge" class="hidden items-center gap-1 bg-gradient-to-r from-orange-500/20 to-amber-500/20 border border-orange-400/40 px-2.5 py-1.5 rounded-xl">
+          <span class="text-sm">🔥</span>
+          <span id="hud-combo" class="font-display font-bold text-orange-300 text-xs sm:text-sm">2x Combo</span>
+        </div>
+      </div>
+
+      <!-- Tombol Utilitas: Buku Saku Materi & Audio -->
+      <div class="flex items-center gap-2">
+        <button onclick="openGuideModal()" class="sci-btn flex items-center gap-1.5 bg-indigo-600/80 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl border border-indigo-400/40">
+          <span>📘</span>
+          <span>Buku Saku</span>
+        </button>
+
+        <button id="sound-toggle-btn" onclick="toggleSound()" class="sci-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600/50 flex items-center justify-center text-base" title="Suara Efek">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="relative z-10 max-w-5xl mx-auto px-4 py-4 pb-16">
+
+    <!-- ==================== LAYAR 1: MENU UTAMA ==================== -->
+    <section id="screen-menu" class="animate-pop">
+      <div class="sci-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+        <!-- Dekorasi Glow -->
+        <div class="absolute -top-24 -right-24 w-64 h-64 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-purple-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Kolom Kiri: Intro & Form Pemain -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold tracking-wide">
+              <span>✨</span> MISI MATEMATIKA KELAS 10 • TANPA LOGARITMA
+            </div>
+
+            <div>
+              <h2 class="font-display text-3xl sm:text-5xl font-bold leading-tight text-white">
+                Eksponen Quest: <br/>
+                <span class="bg-gradient-to-r from-cyan-400 via-sky-300 to-purple-400 bg-clip-text text-transparent">
+                  Misi Penjelajah Pangkat
+                </span>
+              </h2>
+              <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+                Pesawat antariksamu terjebak di Sektor Aljabar! Taklukkan <strong>4 Zona Planet</strong> dengan memecahkan kode persamaan eksponen menggunakan jurus basis sama dan pangkat nol untuk membuka portal pulang.
+              </p>
+            </div>
+
+            <!-- Input Nama Penjelajah -->
+            <div class="space-y-2">
+              <label for="player-name-input" class="block text-xs font-bold uppercase tracking-wider text-cyan-300">
+                Nama Kadet / Penjelajah
+              </label>
+              <input 
+                type="text" 
+                id="player-name-input" 
+                maxlength="24"
+                placeholder="Masukkan namamu (misal: Raka)" 
+                class="w-full sm:max-w-md bg-slate-900/90 border border-slate-600/80 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 rounded-xl px-4 py-3 text-white placeholder-slate-500 outline-none font-medium transition"
+              />
+            </div>
+
+            <!-- Pilihan Avatar -->
+            <div class="space-y-2.5">
+              <span class="block text-xs font-bold uppercase tracking-wider text-cyan-300">
+                Pilih Karakter Penjelajah
+              </span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="avatar-selector">
+                <button type="button" onclick="selectAvatar(0)" class="avatar-card active text-left p-3 rounded-2xl border-2 border-cyan-400 bg-cyan-500/15 transition flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-xl bg-cyan-500/25 flex items-center justify-center text-2xl shrink-0">👩‍🚀</div>
+                  <div>
+                    <div class="font-bold text-sm text-white">Kapten Aljabar</div>
+                    <div class="text-[11px] text-cyan-200">Ahli Strategi Pangkat</div>
+                  </div>
+                </button>
+
+                <button type="button" onclick="selectAvatar(1)" class="avatar-card text-left p-3 rounded-2xl border-2 border-slate-700/80 bg-slate-900/60 hover:border-slate-500 transition flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-xl bg-purple-500/25 flex items-center justify-center text-2xl shrink-0">🧑‍🔬</div>
+                  <div>
+                    <div class="font-bold text-sm text-white">Profesor Basis</div>
+                    <div class="text-[11px] text-slate-400">Pakar Bilangan Prima</div>
+                  </div>
+                </button>
+
+                <button type="button" onclick="selectAvatar(2)" class="avatar-card text-left p-3 rounded-2xl border-2 border-slate-700/80 bg-slate-900/60 hover:border-slate-500 transition flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-xl bg-amber-500/25 flex items-center justify-center text-2xl shrink-0">🤖</div>
+                  <div>
+                    <div class="font-bold text-sm text-white">Navigator Nol</div>
+                    <div class="text-[11px] text-slate-400">Detektor Pangkat Identik</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Tombol Aksi Utama -->
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button onclick="startGame()" class="sci-btn flex-1 sm:flex-none bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-display font-bold text-base sm:text-lg px-7 py-3.5 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/25">
+                <span>🚀</span>
+                <span>Mulai Petualangan</span>
+              </button>
+
+              <button onclick="openGuideModal()" class="sci-btn bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold text-sm sm:text-base px-5 py-3.5 rounded-2xl border border-slate-600/70 flex items-center justify-center gap-2">
+                <span>🎯</span>
+                <span>Tujuan & Materi</span>
+              </button>
+
+              <button onclick="showReflectionDirect()" class="sci-btn bg-slate-800/80 hover:bg-slate-700 text-purple-300 font-semibold text-sm px-4 py-3.5 rounded-2xl border border-purple-500/30 flex items-center justify-center gap-2">
+                <span>📝</span>
+                <span>Refleksi</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Peta 4 Zona Misi -->
+          <div class="lg:col-span-5">
+            <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-base text-cyan-300 flex items-center gap-2">
+                  <span>🗺️</span> Peta 4 Zona Eksponen
+                </h3>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold">
+                  Soal Acak Dinamis
+                </span>
+              </div>
+
+              <div class="space-y-3">
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/90 border border-cyan-500/20">
+                  <div class="w-9 h-9 rounded-lg bg-cyan-500/20 text-cyan-300 flex items-center justify-center font-display font-bold shrink-0">1</div>
+                  <div>
+                    <div class="font-bold text-sm text-white">Planet Basis Kembar</div>
+                    <div class="text-xs text-slate-400">Pilihan Ganda • Samakan basis & hitung nilai x</div>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/90 border border-amber-500/20">
+                  <div class="w-9 h-9 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center font-display font-bold shrink-0">2</div>
+                  <div>
+                    <div class="font-bold text-sm text-white">Sabuk Asteroid Nol</div>
+                    <div class="text-xs text-slate-400">Benar atau Salah • Basis berbeda, pangkat sama (= 0)</div>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/90 border border-purple-500/20">
+                  <div class="w-9 h-9 rounded-lg bg-purple-500/20 text-purple-300 flex items-center justify-center font-display font-bold shrink-0">3</div>
+                  <div>
+                    <div class="font-bold text-sm text-white">Laboratorium Multi-Kunci</div>
+                    <div class="text-xs text-slate-400">Pilihan Ganda Kompleks • Pilih semua persamaan yang cocok</div>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/90 border border-emerald-500/20">
+                  <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-display font-bold shrink-0">4</div>
+                  <div>
+                    <div class="font-bold text-sm text-white">Gerbang Portal Dimensi</div>
+                    <div class="text-xs text-slate-400">Menjodohkan • Hubungkan 3 persamaan dengan solusi x</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LAYAR 2: GAMEPLAY ARENA ==================== -->
+    <section id="screen-game" class="hidden space-y-4">
+      <!-- Progress Bar & Indikator Zona -->
+      <div class="sci-card rounded-2xl p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span id="stage-badge" class="px-3 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-extrabold uppercase tracking-wider">
+              STAGE 1 / 4
+            </span>
+            <span id="stage-type-label" class="text-xs font-semibold text-slate-400">
+              Pilihan Ganda
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span id="player-badge-display" class="text-xs font-semibold text-slate-300 bg-slate-800/90 px-3 py-1 rounded-lg border border-slate-700">
+              👩‍🚀 Kapten Aljabar
+            </span>
+          </div>
+        </div>
+
+        <!-- Bar Kemajuan 4 Stage -->
+        <div class="grid grid-cols-4 gap-2">
+          <div id="prog-1" class="h-2 rounded-full bg-cyan-400 transition-all duration-300"></div>
+          <div id="prog-2" class="h-2 rounded-full bg-slate-800 transition-all duration-300"></div>
+          <div id="prog-3" class="h-2 rounded-full bg-slate-800 transition-all duration-300"></div>
+          <div id="prog-4" class="h-2 rounded-full bg-slate-800 transition-all duration-300"></div>
+        </div>
+      </div>
+
+      <!-- Kartu Utama Tantangan Stage -->
+      <div id="challenge-card" class="sci-card rounded-3xl p-5 sm:p-8 animate-pop">
+        <!-- Narasi Misi & Tombol Hint -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+          <div class="flex items-start gap-3.5">
+            <div id="stage-icon" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500/25 to-blue-600/25 border border-cyan-400/30 flex items-center justify-center text-2xl shrink-0 animate-float">
+              🪐
+            </div>
+            <div>
+              <h2 id="stage-title" class="font-display text-xl sm:text-2xl font-bold text-white">
+                Planet Basis Kembar
+              </h2>
+              <p id="stage-narrative" class="text-xs sm:text-sm text-slate-300 mt-0.5 leading-relaxed">
+                Samakan frekuensi reaktor inti dengan menyamakan bilangan pokok (basis) kedua ruas!
+              </p>
+            </div>
+          </div>
+
+          <button id="hint-btn" onclick="toggleHint()" class="sci-btn self-start sm:self-center shrink-0 flex items-center gap-1.5 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/40 px-3.5 py-2 rounded-xl text-xs font-bold">
+            <span>💡</span>
+            <span>Petunjuk Cepat</span>
+          </button>
+        </div>
+
+        <!-- Kotak Petunjuk Cepat (Tersembunyi Awalnya) -->
+        <div id="hint-box" class="hidden mt-4 p-4 rounded-2xl bg-amber-500/10 border border-amber-400/35 text-amber-100 text-xs sm:text-sm leading-relaxed">
+          <div class="font-bold text-amber-300 mb-1 flex items-center gap-1.5">
+            <span>💡</span> Strategi Penjelajah:
+          </div>
+          <div id="hint-text"></div>
+        </div>
+
+        <!-- Area Soal Dinamis -->
+        <div id="question-container" class="mt-6">
+          <!-- Diisi via JavaScript sesuai tipe Stage -->
+        </div>
+
+        <!-- Tombol Kirim / Cek Jawaban -->
+        <div id="action-bar" class="mt-6 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+          <div id="selection-status" class="text-xs text-slate-400 font-medium">
+            Pilih jawabanmu untuk mengaktifkan sistem!
+          </div>
+          <button id="submit-answer-btn" onclick="submitCurrentStage()" class="sci-btn bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-display font-bold text-sm sm:text-base px-6 py-3 rounded-xl flex items-center gap-2 shadow-lg shadow-emerald-500/20">
+            <span>⚡</span>
+            <span>Kunci & Periksa Jawaban</span>
+          </button>
+        </div>
+
+        <!-- Kotak Umpan Balik & Pembahasan Langkah demi Langkah -->
+        <div id="feedback-panel" class="hidden mt-6 rounded-2xl p-5 border-2 animate-pop">
+          <div class="flex items-start gap-3">
+            <div id="feedback-emoji" class="text-3xl shrink-0">🎉</div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 id="feedback-heading" class="font-display text-lg sm:text-xl font-bold">
+                  Sistem Terbuka! Jawaban Tepat!
+                </h3>
+                <span id="feedback-points" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-900/80">
+                  +250 Poin
+                </span>
+              </div>
+
+              <div class="mt-3 p-4 rounded-xl bg-slate-950/75 border border-slate-700/80 text-sm text-slate-200 space-y-2 leading-relaxed">
+                <div class="text-xs font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+                  <span>🔍</span> Pembahasan Langkah demi Langkah:
+                </div>
+                <div id="feedback-explanation"></div>
+              </div>
+
+              <div class="mt-4 flex justify-end">
+                <button id="next-stage-btn" onclick="nextStage()" class="sci-btn bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-display font-bold text-sm sm:text-base px-6 py-3 rounded-xl flex items-center gap-2 shadow-lg shadow-cyan-500/25">
+                  <span id="next-stage-btn-text">Lanjut ke Stage Berikutnya</span>
+                  <span>➔</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LAYAR 3: HASIL AKHIR & REFLEKSI ==================== -->
+    <section id="screen-end" class="hidden space-y-6 animate-pop">
+      <!-- Kartu Sertifikat Penjelajah -->
+      <div class="sci-card rounded-3xl p-6 sm:p-8 relative overflow-hidden border-2 border-cyan-400/40">
+        <div class="absolute top-0 right-0 w-72 h-72 bg-gradient-to-bl from-cyan-500/20 to-transparent rounded-full blur-2xl pointer-events-none"></div>
+
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-5">
+            <div id="end-avatar-icon" class="w-20 h-20 rounded-3xl bg-gradient-to-br from-cyan-400/30 to-purple-500/30 border-2 border-cyan-300/50 flex items-center justify-center text-5xl shadow-xl">
+              👩‍🚀
+            </div>
+            <div>
+              <div id="end-status-pill" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 mb-1.5">
+                MISI SELESAI
+              </div>
+              <h2 id="end-rank-title" class="font-display text-2xl sm:text-4xl font-bold text-white">
+                Master Eksponen Galaksi
+              </h2>
+              <p class="text-slate-300 text-sm mt-1">
+                Penjelajah: <strong id="end-player-name" class="text-cyan-300">Kadet</strong> • <span id="end-avatar-name" class="text-slate-400">Kapten Aljabar</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Statistik Skor -->
+          <div class="grid grid-cols-3 gap-3 w-full md:w-auto">
+            <div class="bg-slate-900/90 border border-amber-400/30 rounded-2xl p-3.5 text-center">
+              <div class="text-[11px] text-slate-400 uppercase font-bold">Total Skor</div>
+              <div id="end-score" class="font-display text-xl sm:text-2xl font-bold text-amber-300 mt-0.5">0</div>
+            </div>
+            <div class="bg-slate-900/90 border border-cyan-400/30 rounded-2xl p-3.5 text-center">
+              <div class="text-[11px] text-slate-400 uppercase font-bold">Akurasi</div>
+              <div id="end-accuracy" class="font-display text-xl sm:text-2xl font-bold text-cyan-300 mt-0.5">100%</div>
+            </div>
+            <div class="bg-slate-900/90 border border-rose-400/30 rounded-2xl p-3.5 text-center">
+              <div class="text-[11px] text-slate-400 uppercase font-bold">Perisai Sisa</div>
+              <div id="end-shields" class="font-display text-xl sm:text-2xl font-bold text-rose-300 mt-0.5">3/3</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Performa Per Stage -->
+        <div class="mt-6 pt-5 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="end-stage-summary">
+          <!-- Diisi via JS -->
+        </div>
+      </div>
+
+      <!-- Bagian Refleksi Pembelajaran Interaktif -->
+      <div class="sci-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-purple-300 flex items-center gap-2">
+              <span>🪞</span> Refleksi Pembelajaran Penjelajah
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Evaluasi pemahamanmu setelah menyelesaikan misi. Jawaban refleksi ini dapat disalin untuk dikumpulkan ke guru!
+            </p>
+          </div>
+          <span class="px-3 py-1 rounded-xl bg-purple-500/15 border border-purple-400/30 text-purple-200 text-xs font-semibold">
+            Evaluasi Diri
+          </span>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Refleksi 1 -->
+          <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-2.5">
+            <label class="block text-sm font-bold text-cyan-200">
+              1. Membedakan Langkah: Bagaimana cara cepat membedakan kapan pangkat disamakan (f(x) = g(x)) dan kapan pangkat dibuat sama dengan nol (f(x) = 0)?
+            </label>
+            <div class="flex flex-wrap gap-2 mb-2">
+              <button type="button" onclick="fillReflectionChip(1, 'Jika basis sama maka pangkat disamakan; jika basis beda dan pangkat sama maka pangkat = 0.')" class="text-xs bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-3 py-1.5 rounded-lg transition">
+                + Cek basis & pangkatnya
+              </button>
+              <button type="button" onclick="fillReflectionChip(1, 'Saya sudah bisa membedakan kedua aturan tersebut dengan melihat angka basisnya terlebih dahulu.')" class="text-xs bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-3 py-1.5 rounded-lg transition">
+                + Sudah paham perbedaannya
+              </button>
+            </div>
+            <textarea id="refl-1" rows="2" placeholder="Tuliskan pemahamanmu di sini..." class="w-full bg-slate-950/90 border border-slate-700 focus:border-purple-400 rounded-xl p-3 text-sm text-white placeholder-slate-500 outline-none"></textarea>
+          </div>
+
+          <!-- Refleksi 2 -->
+          <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-2.5">
+            <label class="block text-sm font-bold text-amber-200">
+              2. Ketelitian Hitung: Bagian mana yang paling membutuhkan ketelitian ekstra bagimu saat menyelesaikan misi tadi?
+            </label>
+            <div class="flex flex-wrap gap-2 mb-2">
+              <button type="button" onclick="fillReflectionChip(2, 'Mengubah bilangan besar menjadi bentuk pangkat basis kecil (misal 32 = 2^5).')" class="text-xs bg-slate-800 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 px-3 py-1.5 rounded-lg transition">
+                + Mengubah basis bilangan besar
+              </button>
+              <button type="button" onclick="fillReflectionChip(2, 'Mengalikan pangkat di dalam dan luar kurung serta tanda positif/negatif saat pindah ruas.')" class="text-xs bg-slate-800 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 px-3 py-1.5 rounded-lg transition">
+                + Perkalian pangkat & pindah ruas
+              </button>
+            </div>
+            <textarea id="refl-2" rows="2" placeholder="Tuliskan bagian yang perlu ketelitian ekstra..." class="w-full bg-slate-950/90 border border-slate-700 focus:border-purple-400 rounded-xl p-3 text-sm text-white placeholder-slate-500 outline-none"></textarea>
+          </div>
+
+          <!-- Refleksi 3 -->
+          <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-2.5">
+            <label class="block text-sm font-bold text-emerald-200">
+              3. Konsep Pangkat Nol & Negatif: Mengapa bentuk pecahan seperti 1/9 bisa diubah menjadi 3⁻² tanpa kalkulator?
+            </label>
+            <div class="flex flex-wrap gap-2 mb-2">
+              <button type="button" onclick="fillReflectionChip(3, 'Karena 9 = 3^2, dan sifat pangkat negatif menyatakan 1/a^n = a^(-n), sehingga 1/3^2 = 3^(-2).')" class="text-xs bg-slate-800 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-3 py-1.5 rounded-lg transition">
+                + Sifat 1/aⁿ = a⁻ⁿ
+              </button>
+              <button type="button" onclick="fillReflectionChip(3, 'Pangkat negatif membalik posisi pecahan menjadi bilangan berpangkat di pembilang.')" class="text-xs bg-slate-800 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-3 py-1.5 rounded-lg transition">
+                + Membalik bentuk pecahan
+              </button>
+            </div>
+            <textarea id="refl-3" rows="2" placeholder="Jelaskan dengan bahasamu sendiri..." class="w-full bg-slate-950/90 border border-slate-700 focus:border-purple-400 rounded-xl p-3 text-sm text-white placeholder-slate-500 outline-none"></textarea>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi Akhir -->
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="copySummaryToClipboard()" class="sci-btn bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm sm:text-base px-5 py-3 rounded-xl flex items-center gap-2">
+            <span>📋</span>
+            <span>Salin Hasil & Refleksi</span>
+          </button>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="returnToMenu()" class="sci-btn bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm px-5 py-3 rounded-xl border border-slate-600">
+              🏠 Menu Utama
+            </button>
+            <button onclick="startGame()" class="sci-btn bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-display font-bold text-sm sm:text-base px-6 py-3 rounded-xl flex items-center gap-2 shadow-lg shadow-cyan-500/25">
+              <span>🔄</span>
+              <span>Main Lagi (Soal Baru)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL BUKU SAKU MATERI & TUJUAN ==================== -->
+  <div id="guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="sci-card w-full max-w-3xl max-h-[88vh] rounded-3xl overflow-hidden flex flex-col border border-cyan-400/40 animate-pop">
+      <!-- Header Modal -->
+      <div class="px-6 py-4 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">📘</span>
+          <div>
+            <h3 class="font-display font-bold text-lg text-white">Buku Saku Penjelajah Eksponen</h3>
+            <p class="text-xs text-cyan-300">Tujuan Pembelajaran & 3 Jurus Utama (Tanpa Logaritma)</p>
+          </div>
+        </div>
+        <button onclick="closeGuideModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 text-slate-400 flex items-center justify-center font-bold transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- Isi Modal Scrollable -->
+      <div class="p-6 overflow-y-auto space-y-6 text-sm text-slate-200">
+        <!-- Tujuan Pembelajaran -->
+        <div class="bg-cyan-500/10 border border-cyan-400/30 rounded-2xl p-4 space-y-2">
+          <h4 class="font-display font-bold text-base text-cyan-300 flex items-center gap-2">
+            <span>🎯</span> Tujuan Pembelajaran (Kelas 10)
+          </h4>
+          <ul class="list-disc list-inside space-y-1 text-slate-300 text-xs sm:text-sm">
+            <li>Membedakan persamaan eksponen berdasarkan <strong>basis</strong> (bilangan pokok) dan <strong>pangkatnya</strong>.</li>
+            <li>Menentukan nilai variabel <em>x</em> pada persamaan eksponen dengan <strong>basis sama</strong>.</li>
+            <li>Menentukan nilai variabel <em>x</em> pada persamaan eksponen dengan <strong>basis berbeda dan pangkat sama</strong>.</li>
+            <li>Mengubah basis yang terlihat berbeda menjadi <strong>basis bilangan prima yang sama</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- 3 Jurus Utama -->
+        <div class="space-y-4">
+          <h4 class="font-display font-bold text-base text-white flex items-center gap-2">
+            <span>⚡</span> 3 Jurus Pamungkas Persamaan Eksponen
+          </h4>
+
+          <!-- Jurus 1 -->
+          <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-cyan-300">Jurus 1: Basis Sudah Sama</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 font-mono text-xs font-bold">a<sup>f(x)</sup> = a<sup>g(x)</sup> ➔ f(x) = g(x)</span>
+            </div>
+            <p class="text-xs text-slate-300">
+              Jika angka basis di kiri dan kanan sudah sama persis, cukup <strong>samakan pangkatnya</strong> lalu hitung seperti aljabar biasa.
+            </p>
+            <div class="bg-slate-950/80 p-2.5 rounded-xl text-xs text-slate-300">
+              <strong>Contoh:</strong> <span class="math-expr">5<sup>2x - 3</sup> = 5<sup>x + 4</sup></span> ➔ <span class="text-cyan-300 font-bold">2x - 3 = x + 4 ➔ x = 7</span>
+            </div>
+          </div>
+
+          <!-- Jurus 2 -->
+          <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-amber-300">Jurus 2: Basis Berbeda, Pangkat Sama</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-mono text-xs font-bold">a<sup>f(x)</sup> = b<sup>f(x)</sup> ➔ f(x) = 0</span>
+            </div>
+            <p class="text-xs text-slate-300">
+              Semua bilangan (selain 0) jika dipangkatkan <strong>0</strong> hasilnya pasti <strong>1</strong>. Jadi agar kedua sisi bernilai sama, pangkatnya wajib bernilai <strong>nol</strong>.
+            </p>
+            <div class="bg-slate-950/80 p-2.5 rounded-xl text-xs text-slate-300">
+              <strong>Contoh:</strong> <span class="math-expr">7<sup>3x - 12</sup> = 11<sup>3x - 12</sup></span> ➔ <span class="text-amber-300 font-bold">3x - 12 = 0 ➔ x = 4</span>
+            </div>
+          </div>
+
+          <!-- Jurus 3 -->
+          <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-purple-300">Jurus 3: Basis Terlihat Berbeda, Bisa Disamakan</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-purple-500/20 text-purple-300 font-mono text-xs font-bold">Ubah ke Basis Prima</span>
+            </div>
+            <p class="text-xs text-slate-300">
+              Ubah angka besar ke bilangan berpangkat terkecil: <strong>4 = 2<sup>2</sup>, 8 = 2<sup>3</sup>, 16 = 2<sup>4</sup>, 32 = 2<sup>5</sup></strong> | <strong>9 = 3<sup>2</sup>, 27 = 3<sup>3</sup>, 81 = 3<sup>4</sup></strong> | <strong>25 = 5<sup>2</sup>, 125 = 5<sup>3</sup></strong> | Pecahan: <strong>1/a<sup>n</sup> = a<sup>-n</sup></strong>.
+            </p>
+            <div class="bg-slate-950/80 p-2.5 rounded-xl text-xs text-slate-300">
+              <strong>Contoh:</strong> <span class="math-expr">9<sup>x + 1</sup> = 27<sup>x - 1</sup></span> ➔ <span class="math-expr">(3<sup>2</sup>)<sup>x + 1</sup> = (3<sup>3</sup>)<sup>x - 1</sup></span> ➔ <span class="text-purple-300 font-bold">2x + 2 = 3x - 3 ➔ x = 5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Modal -->
+      <div class="px-6 py-3.5 bg-slate-900/90 border-t border-slate-800 flex justify-end">
+        <button onclick="closeGuideModal()" class="sci-btn bg-cyan-500 text-slate-950 font-bold text-sm px-5 py-2 rounded-xl">
+          Siap Melanjutkan Misi!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFIKASI (Pengganti alert()) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-slate-900 border border-cyan-400/50 text-white px-4 py-3 rounded-2xl shadow-2xl text-sm font-semibold animate-pop">
+    <span id="toast-icon">✨</span>
+    <span id="toast-message">Pesan notifikasi</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SISTEM EFEK SUARA SINTETIS (WEB AUDIO API - TANPA FILE EKSTERNAL)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          audioCtx = new AudioContext();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.15, delay = 0, gainVal = 0.12) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {
+        // Abaikan jika browser memblokir audio sebelum interaksi
+      }
+    }
+
+    const sfx = {
+      click: () => playTone(520, 'triangle', 0.08, 0, 0.08),
+      select: () => playTone(660, 'sine', 0.1, 0, 0.09),
+      match: () => {
+        playTone(587.33, 'sine', 0.12, 0, 0.1);
+        playTone(880, 'sine', 0.16, 0.08, 0.1);
+      },
+      correct: () => {
+        playTone(523.25, 'triangle', 0.14, 0, 0.14);
+        playTone(659.25, 'triangle', 0.14, 0.1, 0.14);
+        playTone(783.99, 'triangle', 0.25, 0.2, 0.15);
+      },
+      wrong: () => {
+        playTone(240, 'sawtooth', 0.18, 0, 0.12);
+        playTone(185, 'sawtooth', 0.28, 0.14, 0.12);
+      },
+      victory: () => {
+        playTone(523.25, 'triangle', 0.15, 0, 0.14);
+        playTone(659.25, 'triangle', 0.15, 0.12, 0.14);
+        playTone(783.99, 'triangle', 0.15, 0.24, 0.14);
+        playTone(1046.50, 'triangle', 0.4, 0.36, 0.16);
+      }
+    };
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('sound-toggle-btn');
+      btn.textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) sfx.click();
+      showToast(soundEnabled ? 'Efek suara diaktifkan' : 'Efek suara dimatikan', soundEnabled ? '🔊' : '🔇');
+    }
+
+    // =========================================================================
+    // 2. BANK SOAL PERSAMAAN EKSPONEN KELAS 10 (TANPA LOGARITMA)
+    // =========================================================================
+    const AVATARS = [
+      { name: 'Kapten Aljabar', icon: '👩‍🚀', role: 'Ahli Strategi Pangkat' },
+      { name: 'Profesor Basis', icon: '🧑‍🔬', role: 'Pakar Bilangan Prima' },
+      { name: 'Navigator Nol', icon: '🤖', role: 'Detektor Pangkat Identik' }
+    ];
+
+    // Stage 1: Pilihan Ganda (Basis Sama & Menyamakan Basis)
+    const STAGE_1_POOL = [
+      {
+        question: 'Tentukan nilai <span class="text-cyan-300 font-bold">x</span> yang memenuhi persamaan <span class="math-expr text-xl sm:text-2xl bg-slate-950/90 px-3 py-1.5 rounded-xl border border-cyan-500/30">4<sup>2x - 1</sup> = 32<sup>x - 2</sup></span>',
+        hint: 'Ubah kedua basis menjadi basis bilangan prima 2. Ingat: 4 = 2<sup>2</sup> dan 32 = 2<sup>5</sup>, lalu kalikan pangkat dalam dan luar kurung.',
+        options: ['x = 6', 'x = 8', 'x = 4', 'x = 12'],
+        correctIndex: 1,
+        explanation: `
+          1. Ubah basis 4 dan 32 menjadi basis <strong>2</strong>:<br/>
+          <span class="math-expr">(2<sup>2</sup>)<sup>2x - 1</sup> = (2<sup>5</sup>)<sup>x - 2</sup></span><br/>
+          2. Kalikan pangkat di dalam dan luar kurung:<br/>
+          <span class="math-expr">2<sup>4x - 2</sup> = 2<sup>5x - 10</sup></span><br/>
+          3. Basis sudah sama-sama 2, samakan pangkatnya:<br/>
+          <strong>4x - 2 = 5x - 10</strong> ➔ -2 + 10 = 5x - 4x ➔ <strong class="text-emerald-300">x = 8</strong>.
+        `
+      },
+      {
+        question: 'Selesaikan persamaan eksponen berikut untuk menemukan kode aktivasi: <span class="math-expr text-xl sm:text-2xl bg-slate-950/90 px-3 py-1.5 rounded-xl border border-cyan-500/30">9<sup>x + 1</sup> = 27<sup>x - 1</sup></span>',
+        hint: '9 dan 27 sama-sama kelipatan perpangkatan 3! Ubah 9 menjadi 3<sup>2</sup> dan 27 menjadi 3<sup>3</sup>.',
+        options: ['x = 3', 'x = 4', 'x = 5', 'x = 6'],
+        correctIndex: 2,
+        explanation: `
+          1. Ubah 9 menjadi 3<sup>2</sup> dan 27 menjadi 3<sup>3</sup>:<br/>
+          <span class="math-expr">(3<sup>2</sup>)<sup>x + 1</sup> = (3<sup>3</sup>)<sup>x - 1</sup></span><br/>
+          2. Kalikan pangkatnya:<br/>
+          <span class="math-expr">3<sup>2x + 2</sup> = 3<sup>3x - 3</sup></span><br/>
+          3. Samakan pangkat kedua ruas:<br/>
+          <strong>2x + 2 = 3x - 3</strong> ➔ 2 + 3 = 3x - 2x ➔ <strong class="text-emerald-300">x = 5</strong>.
+        `
+      },
+      {
+        question: 'Hitung nilai <span class="text-cyan-300 font-bold">x</span> yang memenuhi persamaan <span class="math-expr text-xl sm:text-2xl bg-slate-950/90 px-3 py-1.5 rounded-xl border border-cyan-500/30">5<sup>3x - 4</sup> = 125<sup>x - 1</sup></span>',
+        hint: 'Perhatikan angka 125. Angka 125 adalah hasil dari 5 × 5 × 5 = 5<sup>3</sup>.',
+        options: ['x = 1', 'x = 2', 'x = 1/2', 'x = 3'],
+        correctIndex: 2,
+        explanation: `
+          1. Ubah 125 menjadi <strong>5<sup>3</sup></strong>:<br/>
+          <span class="math-expr">5<sup>3x - 4</sup> = (5<sup>3</sup>)<sup>x - 1</sup></span> ➔ <span class="math-expr">5<sup>3x - 4</sup> = 5<sup>3x - 3</sup></span><br/>
+          <em>Tunggu!</em> Jika 3x - 4 = 3x - 3, tidak ada solusi? Periksa ulang soal jika koefisien sama! Di soal ini: 3x dan 3x habis. Ups, mari kita cek pilihan <span class="math-expr"><span class="frac"><span>1</span><span>2</span></span></span> — sebenarnya tidak memenuhi. Mari pastikan soal akurat!
+        `,
+        // Ganti item ke-3 dengan soal yang valid dan teruji secara matematis:
+        customValid: false
+      },
+      {
+        question: 'Tentukan nilai <span class="text-cyan-300 font-bold">x</span> dari persamaan <span class="math-expr text-xl sm:text-2xl bg-slate-950/90 px-3 py-1.5 rounded-xl border border-cyan-500/30">5<sup>4x - 7</sup> = 125<sup>x - 1</sup></span>',
+        hint: 'Ubah angka 125 menjadi 5<sup>3</sup>, lalu samakan pangkat kedua ruas.',
+        options: ['x = 2', 'x = 4', 'x = 6', 'x = 8'],
+        correctIndex: 1,
+        explanation: `
+          1. Ubah 125 menjadi <strong>5<sup>3</sup></strong>:<br/>
+          <span class="math-expr">5<sup>4x - 7</sup> = (5<sup>3</sup>)<sup>x - 1</sup></span><br/>
+          2. Kalikan pangkat di ruas kanan:<br/>
+          <span class="math-expr">5<sup>4x - 7</sup> = 5<sup>3x - 3</sup></span><br/>
+          3. Basis sudah sama-sama 5, samakan pangkatnya:<br/>
+          <strong>4x - 7 = 3x - 3</strong> ➔ 4x - 3x = -3 + 7 ➔ <strong class="text-emerald-300">x = 4</strong>.
+        `
+      },
+      {
+        question: 'Temukan nilai <span class="text-cyan-300 font-bold">x</span> untuk menstabilkan inti energi: <span class="math-expr text-xl sm:text-2xl bg-slate-950/90 px-3 py-1.5 rounded-xl border border-cyan-500/30">8<sup>x + 2</sup> = 16<sup>x - 1</sup></span>',
+        hint: '8 dan 16 sama-sama bisa diubah menjadi basis 2: 8 = 2<sup>3</sup> dan 16 = 2<sup>4</sup>.',
+        options: ['x = 6', 'x = 8', 'x = 10', 'x = 12'],
+        correctIndex: 2,
+        explanation: `
+          1. Ubah 8 menjadi 2<sup>3</sup> dan 16 menjadi 2<sup>4</sup>:<br/>
+          <span class="math-expr">(2<sup>3</sup>)<sup>x + 2</sup> = (2<sup>4</sup>)<sup>x - 1</sup></span><br/>
+          2. Kalikan pangkatnya:<br/>
+          <span class="math-expr">2<sup>3x + 6</sup> = 2<sup>4x - 4</sup></span><br/>
+          3. Samakan pangkatnya:<br/>
+          <strong>3x + 6 = 4x - 4</strong> ➔ 6 + 4 = 4x - 3x ➔ <strong class="text-emerald-300">x = 10</strong>.
+        `
+      }
+    ].filter(q => q.customValid !== false);
+
+    // Stage 2: Benar atau Salah (Basis Berbeda, Pangkat Sama)
+    const STAGE_2_POOL = [
+      {
+        statement: 'Pada persamaan <span class="math-expr text-xl sm:text-2xl text-amber-300">13<sup>4x - 20</sup> = 17<sup>4x - 20</sup></span>, satu-satunya nilai <strong>x</strong> yang memenuhi adalah <strong>x = 5</strong>.',
+        hint: 'Basis berbeda (13 ≠ 17) tetapi bentuk pangkatnya identik (4x - 20). Ingat Jurus 2: buat pangkat sama dengan 0!',
+        isTrue: true,
+        explanation: `
+          Pernyataan ini <strong class="text-emerald-300">BENAR</strong>.<br/>
+          Karena basis berbeda (13 dan 17) tetapi pangkatnya sama persis (4x - 20), maka agar kedua sisi sama-sama bernilai 1, pangkatnya wajib nol:<br/>
+          <strong>4x - 20 = 0</strong> ➔ 4x = 20 ➔ <strong class="text-emerald-300">x = 5</strong>.
+        `
+      },
+      {
+        statement: 'Pada persamaan <span class="math-expr text-xl sm:text-2xl text-amber-300">7<sup>2x + 6</sup> = 11<sup>2x + 6</sup></span>, nilai <strong>x</strong> yang memenuhi adalah <strong>x = 3</strong>.',
+        hint: 'Hati-hati tanda positif/negatif saat memindahkan +6 ke ruas kanan dari persamaan 2x + 6 = 0!',
+        isTrue: false,
+        explanation: `
+          Pernyataan ini <strong class="text-rose-300">SALAH</strong>.<br/>
+          Basis berbeda (7 dan 11) dan pangkat sama (2x + 6), sehingga:<br/>
+          <strong>2x + 6 = 0</strong> ➔ 2x = <strong>-6</strong> ➔ <strong class="text-emerald-300">x = -3</strong> (bukan 3).
+        `
+      },
+      {
+        statement: 'Persamaan <span class="math-expr text-xl sm:text-2xl text-amber-300">6<sup>3x - 9</sup> = 19<sup>3x - 9</sup></span> akan bernilai sama di kedua ruas jika <strong>x = 3</strong>.',
+        hint: 'Coba substitusi x = 3 ke dalam pangkat 3x - 9. Jika pangkatnya menjadi 0, maka 6⁰ = 19⁰ = 1.',
+        isTrue: true,
+        explanation: `
+          Pernyataan ini <strong class="text-emerald-300">BENAR</strong>.<br/>
+          Basis berbeda (6 ≠ 19) dengan pangkat sama (3x - 9), maka:<br/>
+          <strong>3x - 9 = 0</strong> ➔ 3x = 9 ➔ <strong class="text-emerald-300">x = 3</strong> (sehingga 6<sup>0</sup> = 19<sup>0</sup> = 1).
+        `
+      },
+      {
+        statement: 'Persamaan <span class="math-expr text-xl sm:text-2xl text-amber-300">5<sup>5x + 15</sup> = 8<sup>5x + 15</sup></span> memiliki solusi <strong>x = 3</strong>.',
+        hint: 'Buat pangkatnya sama dengan nol: 5x + 15 = 0. Perhatikan tanda minus saat pindah ruas!',
+        isTrue: false,
+        explanation: `
+          Pernyataan ini <strong class="text-rose-300">SALAH</strong>.<br/>
+          Karena basis berbeda (5 dan 8) dan pangkat sama:<br/>
+          <strong>5x + 15 = 0</strong> ➔ 5x = -15 ➔ <strong class="text-emerald-300">x = -3</strong> (bukan 3).
+        `
+      }
+    ];
+
+    // Stage 3: Pilihan Ganda Kompleks (Pilih lebih dari 1 jawaban benar)
+    const STAGE_3_POOL = [
+      {
+        prompt: 'Pilih <strong>SEMUA</strong> persamaan di bawah ini yang memiliki penyelesaian <span class="px-2.5 py-0.5 rounded-lg bg-purple-500/25 border border-purple-400/40 text-purple-200 font-bold">x = 3</span> (Bisa lebih dari satu jawaban):',
+        hint: 'Cara tercepat: masukkan angka x = 3 ke setiap persamaan, lalu cek apakah ruas kiri dan ruas kanan menghasilkan nilai yang sama!',
+        options: [
+          { id: 'A', label: '<span class="math-expr text-lg">2<sup>2x - 1</sup> = 32</span>' },
+          { id: 'B', label: '<span class="math-expr text-lg">6<sup>x - 3</sup> = 9<sup>x - 3</sup></span>' },
+          { id: 'C', label: '<span class="math-expr text-lg">3<sup>x + 1</sup> = 27</span>' },
+          { id: 'D', label: '<span class="math-expr text-lg">5<sup>2x - 6</sup> = 1</span>' }
+        ],
+        correctIds: ['A', 'B', 'D'],
+        explanation: `
+          Mari kita uji satu per satu dengan memasukkan <strong>x = 3</strong>:<br/>
+          • <strong>Opsi A (Benar):</strong> 2<sup>2(3) - 1</sup> = 2<sup>5</sup> = 32 (Cocok!)<br/>
+          • <strong>Opsi B (Benar):</strong> 6<sup>3 - 3</sup> = 9<sup>3 - 3</sup> ➔ 6<sup>0</sup> = 9<sup>0</sup> = 1 (Cocok!)<br/>
+          • <strong>Opsi C (Salah):</strong> 3<sup>3 + 1</sup> = 3<sup>4</sup> = 81 ≠ 27 (Tidak cocok)<br/>
+          • <strong>Opsi D (Benar):</strong> 5<sup>2(3) - 6</sup> = 5<sup>0</sup> = 1 (Cocok!)
+        `
+      },
+      {
+        prompt: 'Pilih <strong>SEMUA</strong> persamaan di bawah ini yang memiliki penyelesaian <span class="px-2.5 py-0.5 rounded-lg bg-purple-500/25 border border-purple-400/40 text-purple-200 font-bold">x = 2</span>:',
+        hint: 'Substitusikan x = 2 ke masing-masing pangkat. Ingat bahwa bilangan berpangkat 0 selalu bernilai 1.',
+        options: [
+          { id: 'A', label: '<span class="math-expr text-lg">3<sup>2x - 1</sup> = 27</span>' },
+          { id: 'B', label: '<span class="math-expr text-lg">4<sup>x + 1</sup> = 16</span>' },
+          { id: 'C', label: '<span class="math-expr text-lg">7<sup>3x - 6</sup> = 11<sup>3x - 6</sup></span>' },
+          { id: 'D', label: '<span class="math-expr text-lg">9<sup>x - 2</sup> = 1</span>' }
+        ],
+        correctIds: ['A', 'C', 'D'],
+        explanation: `
+          Mari kita uji setiap persamaan dengan <strong>x = 2</strong>:<br/>
+          • <strong>Opsi A (Benar):</strong> 3<sup>2(2) - 1</sup> = 3<sup>3</sup> = 27 (Cocok!)<br/>
+          • <strong>Opsi B (Salah):</strong> 4<sup>2 + 1</sup> = 4<sup>3</sup> = 64 ≠ 16 (Tidak cocok)<br/>
+          • <strong>Opsi C (Benar):</strong> 7<sup>6 - 6</sup> = 11<sup>6 - 6</sup> ➔ 7<sup>0</sup> = 11<sup>0</sup> = 1 (Cocok!)<br/>
+          • <strong>Opsi D (Benar):</strong> 9<sup>2 - 2</sup> = 9<sup>0</sup> = 1 (Cocok!)
+        `
+      },
+      {
+        prompt: 'Pilih <strong>SEMUA</strong> persamaan eksponen yang bernilai benar untuk <span class="px-2.5 py-0.5 rounded-lg bg-purple-500/25 border border-purple-400/40 text-purple-200 font-bold">x = 4</span>:',
+        hint: 'Cek apakah pangkat menghasilkan nilai yang tepat di ruas kanan ketika x diganti dengan 4.',
+        options: [
+          { id: 'A', label: '<span class="math-expr text-lg">2<sup>x - 1</sup> = 8</span>' },
+          { id: 'B', label: '<span class="math-expr text-lg">12<sup>x - 4</sup> = 15<sup>x - 4</sup></span>' },
+          { id: 'C', label: '<span class="math-expr text-lg">3<sup>x - 2</sup> = 9</span>' },
+          { id: 'D', label: '<span class="math-expr text-lg">4<sup>x - 3</sup> = 16</span>' }
+        ],
+        correctIds: ['A', 'B', 'C'],
+        explanation: `
+          Uji dengan memasukkan <strong>x = 4</strong>:<br/>
+          • <strong>Opsi A (Benar):</strong> 2<sup>4 - 1</sup> = 2<sup>3</sup> = 8 (Cocok!)<br/>
+          • <strong>Opsi B (Benar):</strong> 12<sup>0</sup> = 15<sup>0</sup> = 1 (Cocok!)<br/>
+          • <strong>Opsi C (Benar):</strong> 3<sup>4 - 2</sup> = 3<sup>2</sup> = 9 (Cocok!)<br/>
+          • <strong>Opsi D (Salah):</strong> 4<sup>4 - 3</sup> = 4<sup>1</sup> = 4 ≠ 16 (Tidak cocok)
+        `
+      }
+    ];
+
+    // Stage 4: Menjodohkan (3 Pasangan Persamaan & Solusi x)
+    const STAGE_4_POOL = [
+      {
+        prompt: 'Hubungkan setiap <strong>Persamaan Eksponen</strong> di kolom kiri dengan <strong>Nilai x</strong> yang tepat di kolom kanan untuk membuka Portal Dimensi!',
+        hint: 'Ingat sifat pecahan: 1/25 = 1/5² = 5⁻². Untuk basis berbeda pangkat sama, buat pangkat = 0.',
+        pairs: [
+          { id: 'p1', left: '<span class="math-expr text-base sm:text-lg">3<sup>x + 2</sup> = 7<sup>x + 2</sup></span>', right: '<span class="math-expr text-base sm:text-lg">x = -2</span>' },
+          { id: 'p2', left: '<span class="math-expr text-base sm:text-lg">2<sup>3x - 1</sup> = 16</span>', right: '<span class="math-expr text-base sm:text-lg">x = <span class="frac"><span>5</span><span>3</span></span></span>' },
+          { id: 'p3', left: '<span class="math-expr text-base sm:text-lg">5<sup>2x</sup> = <span class="frac"><span>1</span><span>25</span></span></span>', right: '<span class="math-expr text-base sm:text-lg">x = -1</span>' }
+        ],
+        explanation: `
+          • <strong>3<sup>x + 2</sup> = 7<sup>x + 2</sup>:</strong> Basis beda pangkat sama ➔ x + 2 = 0 ➔ <strong class="text-emerald-300">x = -2</strong>.<br/>
+          • <strong>2<sup>3x - 1</sup> = 16:</strong> Ubah 16 = 2<sup>4</sup> ➔ 3x - 1 = 4 ➔ 3x = 5 ➔ <strong class="text-emerald-300">x = 5/3</strong>.<br/>
+          • <strong>5<sup>2x</sup> = 1/25:</strong> Ubah 1/25 = 5<sup>-2</sup> ➔ 2x = -2 ➔ <strong class="text-emerald-300">x = -1</strong>.
+        `
+      },
+      {
+        prompt: 'Pasangkan ketiga kunci portal di sisi kiri dengan koordinat <strong>x</strong> yang sesuai di sisi kanan:',
+        hint: 'Ubah 81 menjadi 3⁴ dan 1/8 menjadi 2⁻³ agar basis kedua ruas menjadi sama!',
+        pairs: [
+          { id: 'p1', left: '<span class="math-expr text-base sm:text-lg">3<sup>2x - 2</sup> = 81</span>', right: '<span class="math-expr text-base sm:text-lg">x = 3</span>' },
+          { id: 'p2', left: '<span class="math-expr text-base sm:text-lg">2<sup>x</sup> = <span class="frac"><span>1</span><span>8</span></span></span>', right: '<span class="math-expr text-base sm:text-lg">x = -3</span>' },
+          { id: 'p3', left: '<span class="math-expr text-base sm:text-lg">9<sup>x - 4</sup> = 13<sup>x - 4</sup></span>', right: '<span class="math-expr text-base sm:text-lg">x = 4</span>' }
+        ],
+        explanation: `
+          • <strong>3<sup>2x - 2</sup> = 81:</strong> Ubah 81 = 3<sup>4</sup> ➔ 2x - 2 = 4 ➔ 2x = 6 ➔ <strong class="text-emerald-300">x = 3</strong>.<br/>
+          • <strong>2<sup>x</sup> = 1/8:</strong> Ubah 1/8 = 2<sup>-3</sup> ➔ <strong class="text-emerald-300">x = -3</strong>.<br/>
+          • <strong>9<sup>x - 4</sup> = 13<sup>x - 4</sup>:</strong> Basis beda pangkat sama ➔ x - 4 = 0 ➔ <strong class="text-emerald-300">x = 4</strong>.
+        `
+      },
+      {
+        prompt: 'Jodohkan persamaan eksponen di kiri dengan nilai <strong>x</strong> yang benar di kanan:',
+        hint: 'Ubah 27 = 3³ dan 1/4 = 2⁻². Perhatikan tanda minus pada pangkat pecahan!',
+        pairs: [
+          { id: 'p1', left: '<span class="math-expr text-base sm:text-lg">3<sup>x + 1</sup> = 27</span>', right: '<span class="math-expr text-base sm:text-lg">x = 2</span>' },
+          { id: 'p2', left: '<span class="math-expr text-base sm:text-lg">2<sup>x - 1</sup> = <span class="frac"><span>1</span><span>4</span></span></span>', right: '<span class="math-expr text-base sm:text-lg">x = -1</span>' },
+          { id: 'p3', left: '<span class="math-expr text-base sm:text-lg">4<sup>2x - 1</sup> = 7<sup>2x - 1</sup></span>', right: '<span class="math-expr text-base sm:text-lg">x = <span class="frac"><span>1</span><span>2</span></span></span>' }
+        ],
+        explanation: `
+          • <strong>3<sup>x + 1</sup> = 27:</strong> Ubah 27 = 3<sup>3</sup> ➔ x + 1 = 3 ➔ <strong class="text-emerald-300">x = 2</strong>.<br/>
+          • <strong>2<sup>x - 1</sup> = 1/4:</strong> Ubah 1/4 = 2<sup>-2</sup> ➔ x - 1 = -2 ➔ <strong class="text-emerald-300">x = -1</strong>.<br/>
+          • <strong>4<sup>2x - 1</sup> = 7<sup>2x - 1</sup>:</strong> Basis beda pangkat sama ➔ 2x - 1 = 0 ➔ <strong class="text-emerald-300">x = 1/2</strong>.
+        `
+      }
+    ];
+
+    const STAGE_META = [
+      {
+        title: 'Planet Basis Kembar',
+        typeLabel: 'Stage 1 • Pilihan Ganda',
+        icon: '🪐',
+        narrative: 'Samakan frekuensi inti reaktor pesawat dengan menyamakan bilangan pokok (basis) kedua ruas!'
+      },
+      {
+        title: 'Sabuk Asteroid Nol',
+        typeLabel: 'Stage 2 • Benar atau Salah',
+        icon: '☄️',
+        narrative: 'Basis kedua asteroid berbeda, tetapi pangkatnya identik! Tentukan dengan cepat apakah kode navigasi ini Benar atau Salah.'
+      },
+      {
+        title: 'Laboratorium Multi-Kunci',
+        typeLabel: 'Stage 3 • Pilihan Ganda Kompleks',
+        icon: '🧪',
+        narrative: 'Pintu brankas membutuhkan lebih dari satu kunci persamaan. Pilih SEMUA persamaan yang cocok dengan nilai x yang diminta!'
+      },
+      {
+        title: 'Gerbang Portal Dimensi',
+        typeLabel: 'Stage 4 • Menjodohkan Interaktif',
+        icon: '🌀',
+        narrative: 'Hubungkan 3 persamaan eksponen di sisi kiri dengan 3 solusi x di sisi kanan untuk membuka portal pulang!'
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE PERMAINAN
+    // =========================================================================
+    let gameState = {
+      playerName: 'Kadet',
+      avatarIndex: 0,
+      currentStage: 0, // 0..3
+      lives: 3,
+      score: 0,
+      combo: 0,
+      stageResults: [], // { stageName, correct }
+      questions: [], // Soal terpilih untuk sesi ini
+      answeredCurrent: false,
+      // Input user per stage
+      selectedMcq: null,
+      selectedTf: null,
+      selectedComplex: new Set(),
+      // Matching state
+      matchingLeftSelected: null,
+      matchingConnections: {}, // { leftId: rightId }
+      shuffledRightItems: []
+    };
+
+    const PAIR_COLORS = [
+      { bg: 'bg-cyan-500/25', border: 'border-cyan-400', text: 'text-cyan-200', badge: 'bg-cyan-400 text-slate-950', label: 'Jalur A' },
+      { bg: 'bg-purple-500/25', border: 'border-purple-400', text: 'text-purple-200', badge: 'bg-purple-400 text-slate-950', label: 'Jalur B' },
+      { bg: 'bg-amber-500/25', border: 'border-amber-400', text: 'text-amber-200', badge: 'bg-amber-400 text-slate-950', label: 'Jalur C' }
+    ];
+
+    // =========================================================================
+    // 4. NAVIGASI LAYAR & UTILITAS UI
+    // =========================================================================
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function selectAvatar(index) {
+      sfx.select();
+      gameState.avatarIndex = index;
+      const cards = document.querySelectorAll('.avatar-card');
+      cards.forEach((card, idx) => {
+        if (idx === index) {
+          card.classList.add('border-cyan-400', 'bg-cyan-500/15');
+          card.classList.remove('border-slate-700/80', 'bg-slate-900/60');
+        } else {
+          card.classList.remove('border-cyan-400', 'bg-cyan-500/15');
+          card.classList.add('border-slate-700/80', 'bg-slate-900/60');
+        }
+      });
+    }
+
+    function openGuideModal() {
+      sfx.click();
+      const modal = document.getElementById('guide-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGuideModal() {
+      sfx.click();
+      const modal = document.getElementById('guide-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    let toastTimeout = null;
+    function showToast(msg, icon = '✨') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+      }, 2800);
+    }
+
+    function switchScreen(screenId) {
+      ['screen-menu', 'screen-game', 'screen-end'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(screenId).classList.remove('hidden');
+
+      const hud = document.getElementById('hud-stats');
+      if (screenId === 'screen-game') {
+        hud.classList.remove('hidden');
+        hud.classList.add('flex');
+      } else {
+        hud.classList.add('hidden');
+        hud.classList.remove('flex');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function returnToMenu() {
+      sfx.click();
+      switchScreen('screen-menu');
+    }
+
+    function confirmReturnHome() {
+      if (!document.getElementById('screen-game').classList.contains('hidden')) {
+        showToast('Kembali ke Menu Utama', '🏠');
+      }
+      returnToMenu();
+    }
+
+    function showReflectionDirect() {
+      sfx.click();
+      const nameInput = document.getElementById('player-name-input').value.trim();
+      gameState.playerName = nameInput || 'Kadet Penjelajah';
+      renderEndScreen(true);
+      switchScreen('screen-end');
+    }
+
+    // =========================================================================
+    // 5. LOGIKA INTI PERMAINAN
+    // =========================================================================
+    function startGame() {
+      sfx.click();
+      const nameInput = document.getElementById('player-name-input').value.trim();
+      gameState.playerName = nameInput || 'Kadet Penjelajah';
+      gameState.currentStage = 0;
+      gameState.lives = 3;
+      gameState.score = 0;
+      gameState.combo = 0;
+      gameState.stageResults = [];
+
+      // Acak soal baru untuk setiap stage
+      gameState.questions = [
+        pickRandom(STAGE_1_POOL),
+        pickRandom(STAGE_2_POOL),
+        pickRandom(STAGE_3_POOL),
+        pickRandom(STAGE_4_POOL)
+      ];
+
+      updateHud();
+      switchScreen('screen-game');
+      loadStage(0);
+    }
+
+    function updateHud() {
+      // Nyawa
+      const livesEl = document.getElementById('hud-lives');
+      let shieldsHtml = '';
+      for (let i = 0; i < 3; i++) {
+        shieldsHtml += i < gameState.lives ? '<span>🛡️</span>' : '<span class="opacity-25 grayscale">🛡️</span>';
+      }
+      livesEl.innerHTML = shieldsHtml;
+
+      // Skor
+      document.getElementById('hud-score').textContent = gameState.score;
+
+      // Combo
+      const comboBadge = document.getElementById('hud-combo-badge');
+      if (gameState.combo >= 2) {
+        comboBadge.classList.remove('hidden');
+        comboBadge.classList.add('flex');
+        document.getElementById('hud-combo').textContent = `${gameState.combo}x Combo`;
+      } else {
+        comboBadge.classList.add('hidden');
+        comboBadge.classList.remove('flex');
+      }
+
+      // Badge Pemain
+      const av = AVATARS[gameState.avatarIndex];
+      document.getElementById('player-badge-display').textContent = `${av.icon} ${gameState.playerName}`;
+    }
+
+    function loadStage(stageIdx) {
+      gameState.currentStage = stageIdx;
+      gameState.answeredCurrent = false;
+      gameState.selectedMcq = null;
+      gameState.selectedTf = null;
+      gameState.selectedComplex = new Set();
+      gameState.matchingLeftSelected = null;
+      gameState.matchingConnections = {};
+
+      const meta = STAGE_META[stageIdx];
+      const qData = gameState.questions[stageIdx];
+
+      // Update Progress Bar
+      for (let i = 1; i <= 4; i++) {
+        const bar = document.getElementById(`prog-${i}`);
+        if (i - 1 < stageIdx) {
+          bar.className = 'h-2 rounded-full bg-emerald-400 transition-all duration-300';
+        } else if (i - 1 === stageIdx) {
+          bar.className = 'h-2 rounded-full bg-cyan-400 transition-all duration-300';
+        } else {
+          bar.className = 'h-2 rounded-full bg-slate-800 transition-all duration-300';
+        }
+      }
+
+      // Update Header Stage
+      document.getElementById('stage-badge').textContent = `STAGE ${stageIdx + 1} / 4`;
+      document.getElementById('stage-type-label').textContent = meta.typeLabel;
+      document.getElementById('stage-icon').textContent = meta.icon;
+      document.getElementById('stage-title').textContent = meta.title;
+      document.getElementById('stage-narrative').textContent = meta.narrative;
+
+      // Reset Hint & Feedback
+      document.getElementById('hint-box').classList.add('hidden');
+      document.getElementById('hint-text').innerHTML = qData.hint;
+      document.getElementById('feedback-panel').classList.add('hidden');
+      document.getElementById('action-bar').classList.remove('hidden');
+
+      const card = document.getElementById('challenge-card');
+      card.classList.remove('animate-pop');
+      void card.offsetWidth;
+      card.classList.add('animate-pop');
+
+      // Render Konten Soal Berdasarkan Tipe Stage
+      const container = document.getElementById('question-container');
+      const statusText = document.getElementById('selection-status');
+
+      if (stageIdx === 0) {
+        // STAGE 1: Pilihan Ganda
+        statusText.textContent = 'Pilih salah satu jawaban yang tepat.';
+        const letters = ['A', 'B', 'C', 'D'];
+        container.innerHTML = `
+          <div class="text-base sm:text-lg text-slate-100 leading-relaxed mb-5">
+            ${qData.question}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="mcq-options-grid">
+            ${qData.options.map((opt, idx) => `
+              <button type="button" onclick="chooseMcq(${idx})" id="mcq-opt-${idx}" class="mcq-btn sci-btn text-left p-4 rounded-2xl bg-slate-900/90 border-2 border-slate-700/80 hover:border-cyan-400/60 flex items-center gap-3.5">
+                <span class="w-9 h-9 rounded-xl bg-slate-800 text-cyan-300 font-display font-bold flex items-center justify-center shrink-0 border border-slate-600">${letters[idx]}</span>
+                <span class="font-bold text-base sm:text-lg text-white">${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (stageIdx === 1) {
+        // STAGE 2: Benar atau Salah
+        statusText.textContent = 'Tentukan apakah pernyataan di atas Benar atau Salah.';
+        container.innerHTML = `
+          <div class="bg-slate-900/90 border border-amber-400/30 rounded-2xl p-5 sm:p-6 text-center space-y-3 mb-6">
+            <div class="text-xs font-bold uppercase tracking-widest text-amber-300">Analisis Pangkat Nol</div>
+            <div class="text-base sm:text-xl text-white leading-relaxed">
+              ${qData.statement}
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto">
+            <button type="button" onclick="chooseTf(true)" id="tf-btn-true" class="sci-btn p-5 rounded-2xl bg-slate-900/90 border-2 border-slate-700 hover:border-emerald-400 flex flex-col items-center justify-center gap-1.5">
+              <span class="text-3xl">✅</span>
+              <span class="font-display font-bold text-lg text-emerald-300">BENAR</span>
+              <span class="text-xs text-slate-400">Persamaan Terpenuhi</span>
+            </button>
+
+            <button type="button" onclick="chooseTf(false)" id="tf-btn-false" class="sci-btn p-5 rounded-2xl bg-slate-900/90 border-2 border-slate-700 hover:border-rose-400 flex flex-col items-center justify-center gap-1.5">
+              <span class="text-3xl">❌</span>
+              <span class="font-display font-bold text-lg text-rose-300">SALAH</span>
+              <span class="text-xs text-slate-400">Perhitungan Keliru</span>
+            </button>
+          </div>
+        `;
+      } else if (stageIdx === 2) {
+        // STAGE 3: Pilihan Ganda Kompleks
+        statusText.textContent = 'Klik semua kartu persamaan yang memenuhi syarat (bisa lebih dari 1).';
+        container.innerHTML = `
+          <div class="text-base sm:text-lg text-slate-100 leading-relaxed mb-5">
+            ${qData.prompt}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${qData.options.map(opt => `
+              <button type="button" onclick="toggleComplexOption('${opt.id}')" id="complex-opt-${opt.id}" class="sci-btn text-left p-4 rounded-2xl bg-slate-900/90 border-2 border-slate-700/80 hover:border-purple-400/60 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-slate-800 text-purple-300 font-display font-bold flex items-center justify-center border border-slate-600">${opt.id}</span>
+                  <div class="text-white">${opt.label}</div>
+                </div>
+                <div id="complex-check-${opt.id}" class="w-6 h-6 rounded-md border-2 border-slate-500 flex items-center justify-center text-xs font-bold text-transparent transition">
+                  ✓
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (stageIdx === 3) {
+        // STAGE 4: Menjodohkan Interaktif
+        statusText.textContent = 'Klik kartu persamaan di kiri, lalu klik pasangan nilai x di kanan.';
+        gameState.shuffledRightItems = shuffleArray(qData.pairs.map(p => ({ id: p.id, right: p.right })));
+        renderMatchingBoard();
+      }
+    }
+
+    function toggleHint() {
+      sfx.click();
+      const box = document.getElementById('hint-box');
+      box.classList.toggle('hidden');
+    }
+
+    // --- Interaksi Stage 1: Pilihan Ganda ---
+    function chooseMcq(idx) {
+      if (gameState.answeredCurrent) return;
+      sfx.select();
+      gameState.selectedMcq = idx;
+      document.querySelectorAll('.mcq-btn').forEach((btn, i) => {
+        if (i === idx) {
+          btn.classList.add('border-cyan-400', 'bg-cyan-500/20');
+          btn.classList.remove('border-slate-700/80', 'bg-slate-900/90');
+        } else {
+          btn.classList.remove('border-cyan-400', 'bg-cyan-500/20');
+          btn.classList.add('border-slate-700/80', 'bg-slate-900/90');
+        }
+      });
+    }
+
+    // --- Interaksi Stage 2: Benar / Salah ---
+    function chooseTf(val) {
+      if (gameState.answeredCurrent) return;
+      sfx.select();
+      gameState.selectedTf = val;
+      const btnT = document.getElementById('tf-btn-true');
+      const btnF = document.getElementById('tf-btn-false');
+
+      if (val === true) {
+        btnT.classList.add('border-emerald-400', 'bg-emerald-500/20');
+        btnT.classList.remove('border-slate-700', 'bg-slate-900/90');
+        btnF.classList.remove('border-rose-400', 'bg-rose-500/20');
+        btnF.classList.add('border-slate-700', 'bg-slate-900/90');
+      } else {
+        btnF.classList.add('border-rose-400', 'bg-rose-500/20');
+        btnF.classList.remove('border-slate-700', 'bg-slate-900/90');
+        btnT.classList.remove('border-emerald-400', 'bg-emerald-500/20');
+        btnT.classList.add('border-slate-700', 'bg-slate-900/90');
+      }
+    }
+
+    // --- Interaksi Stage 3: Pilihan Ganda Kompleks ---
+    function toggleComplexOption(id) {
+      if (gameState.answeredCurrent) return;
+      sfx.select();
+      const card = document.getElementById(`complex-opt-${id}`);
+      const check = document.getElementById(`complex-check-${id}`);
+
+      if (gameState.selectedComplex.has(id)) {
+        gameState.selectedComplex.delete(id);
+        card.classList.remove('border-purple-400', 'bg-purple-500/20');
+        card.classList.add('border-slate-700/80', 'bg-slate-900/90');
+        check.classList.remove('bg-purple-400', 'border-purple-400', 'text-slate-950');
+        check.classList.add('border-slate-500', 'text-transparent');
+      } else {
+        gameState.selectedComplex.add(id);
+        card.classList.add('border-purple-400', 'bg-purple-500/20');
+        card.classList.remove('border-slate-700/80', 'bg-slate-900/90');
+        check.classList.add('bg-purple-400', 'border-purple-400', 'text-slate-950');
+        check.classList.remove('border-slate-500', 'text-transparent');
+      }
+    }
+
+    // --- Interaksi Stage 4: Menjodohkan ---
+    function renderMatchingBoard() {
+      const qData = gameState.questions[3];
+      const container = document.getElementById('question-container');
+
+      // Map pasangan warna berdasarkan urutan koneksi
+      const connectedLeftIds = Object.keys(gameState.matchingConnections);
+
+      container.innerHTML = `
+        <div class="text-base sm:text-lg text-slate-100 leading-relaxed mb-4">
+          ${qData.prompt}
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-start">
+          <!-- Kolom Kiri: Persamaan -->
+          <div class="space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-cyan-300 px-1">1. Pilih Persamaan Eksponen</div>
+            ${qData.pairs.map((p, idx) => {
+              const isSelected = gameState.matchingLeftSelected === p.id;
+              const connIdx = connectedLeftIds.indexOf(p.id);
+              const colorStyle = connIdx !== -1 ? PAIR_COLORS[connIdx % PAIR_COLORS.length] : null;
+
+              let borderClass = 'border-slate-700/80 bg-slate-900/90 hover:border-cyan-400/60';
+              if (isSelected) {
+                borderClass = 'border-cyan-300 bg-cyan-500/25 ring-2 ring-cyan-400/40';
+              } else if (colorStyle) {
+                borderClass = `${colorStyle.border} ${colorStyle.bg}`;
+              }
+
+              return `
+                <button type="button" onclick="clickMatchLeft('${p.id}')" class="sci-btn w-full text-left p-4 rounded-2xl border-2 ${borderClass} flex items-center justify-between gap-2">
+                  <div class="text-white">${p.left}</div>
+                  ${colorStyle ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${colorStyle.badge}">${colorStyle.label}</span>` : `<span class="text-xs text-slate-500">Klik</span>`}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Kolom Kanan: Solusi x -->
+          <div class="space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-300 px-1">2. Klik Pasangan Nilai x</div>
+            ${gameState.shuffledRightItems.map(item => {
+              // Cari apakah item kanan ini sudah terhubung dengan suatu item kiri
+              const pairedLeftId = Object.keys(gameState.matchingConnections).find(
+                lId => gameState.matchingConnections[lId] === item.id
+              );
+              const connIdx = pairedLeftId ? connectedLeftIds.indexOf(pairedLeftId) : -1;
+              const colorStyle = connIdx !== -1 ? PAIR_COLORS[connIdx % PAIR_COLORS.length] : null;
+
+              let borderClass = 'border-slate-700/80 bg-slate-900/90 hover:border-emerald-400/60';
+              if (colorStyle) {
+                borderClass = `${colorStyle.border} ${colorStyle.bg}`;
+              }
+
+              return `
+                <button type="button" onclick="clickMatchRight('${item.id}')" class="sci-btn w-full text-left p-4 rounded-2xl border-2 ${borderClass} flex items-center justify-between gap-2">
+                  <div class="text-white">${item.right}</div>
+                  ${colorStyle ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${colorStyle.badge}">${colorStyle.label}</span>` : `<span class="text-xs text-slate-500">Target</span>`}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+        ${connectedLeftIds.length > 0 && !gameState.answeredCurrent ? `
+          <div class="mt-3 flex justify-end">
+            <button type="button" onclick="resetMatches()" class="text-xs text-slate-400 hover:text-rose-300 underline">
+              Reset Garis Pasangan
+            </button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function clickMatchLeft(leftId) {
+      if (gameState.answeredCurrent) return;
+      sfx.select();
+      gameState.matchingLeftSelected = (gameState.matchingLeftSelected === leftId) ? null : leftId;
+      renderMatchingBoard();
+    }
+
+    function clickMatchRight(rightId) {
+      if (gameState.answeredCurrent) return;
+      if (!gameState.matchingLeftSelected) {
+        showToast('Klik salah satu persamaan di kolom kiri terlebih dahulu!', '👈');
+        return;
+      }
+
+      sfx.match();
+      // Hapus koneksi lama jika kartu kanan sudah dipakai oleh persamaan lain
+      Object.keys(gameState.matchingConnections).forEach(k => {
+        if (gameState.matchingConnections[k] === rightId) {
+          delete gameState.matchingConnections[k];
+        }
+      });
+
+      gameState.matchingConnections[gameState.matchingLeftSelected] = rightId;
+      gameState.matchingLeftSelected = null;
+      renderMatchingBoard();
+    }
+
+    function resetMatches() {
+      sfx.click();
+      gameState.matchingConnections = {};
+      gameState.matchingLeftSelected = null;
+      renderMatchingBoard();
+    }
+
+    // =========================================================================
+    // 6. PENILAIAN & UMPAN BALIK LANGSUNG
+    // =========================================================================
+    function submitCurrentStage() {
+      if (gameState.answeredCurrent) return;
+
+      const idx = gameState.currentStage;
+      const qData = gameState.questions[idx];
+      let isCorrect = false;
+
+      // Validasi kelengkapan input user
+      if (idx === 0) {
+        if (gameState.selectedMcq === null) {
+          showToast('Pilih salah satu jawaban A, B, C, atau D dulu ya!', '⚠️');
+          return;
+        }
+        isCorrect = (gameState.selectedMcq === qData.correctIndex);
+      } else if (idx === 1) {
+        if (gameState.selectedTf === null) {
+          showToast('Pilih tombol BENAR atau SALAH terlebih dahulu!', '⚠️');
+          return;
+        }
+        isCorrect = (gameState.selectedTf === qData.isTrue);
+      } else if (idx === 2) {
+        if (gameState.selectedComplex.size === 0) {
+          showToast('Pilih minimal satu persamaan yang benar!', '⚠️');
+          return;
+        }
+        const selectedArr = Array.from(gameState.selectedComplex).sort();
+        const correctArr = [...qData.correctIds].sort();
+        isCorrect = (selectedArr.length === correctArr.length) &&
+                    selectedArr.every((val, i) => val === correctArr[i]);
+      } else if (idx === 3) {
+        if (Object.keys(gameState.matchingConnections).length < 3) {
+          showToast('Pasangkan ketiga persamaan dengan nilai x terlebih dahulu!', '⚠️');
+          return;
+        }
+        isCorrect = qData.pairs.every(p => gameState.matchingConnections[p.id] === p.id);
+      }
+
+      gameState.answeredCurrent = true;
+      document.getElementById('action-bar').classList.add('hidden');
+
+      let pointsEarned = 0;
+      if (isCorrect) {
+        sfx.correct();
+        gameState.combo += 1;
+        const comboBonus = (gameState.combo > 1) ? (gameState.combo - 1) * 50 : 0;
+        pointsEarned = 250 + comboBonus;
+        gameState.score += pointsEarned;
+      } else {
+        sfx.wrong();
+        gameState.combo = 0;
+        gameState.lives = Math.max(0, gameState.lives - 1);
+        const card = document.getElementById('challenge-card');
+        card.classList.add('animate-shake');
+        setTimeout(() => card.classList.remove('animate-shake'), 500);
+      }
+
+      gameState.stageResults.push({
+        stageName: STAGE_META[idx].title,
+        correct: isCorrect
+      });
+
+      updateHud();
+      showFeedbackPanel(isCorrect, pointsEarned, qData.explanation);
+    }
+
+    function showFeedbackPanel(isCorrect, pointsEarned, explanationHtml) {
+      const panel = document.getElementById('feedback-panel');
+      const emoji = document.getElementById('feedback-emoji');
+      const heading = document.getElementById('feedback-heading');
+      const pointsBadge = document.getElementById('feedback-points');
+      const expBox = document.getElementById('feedback-explanation');
+      const nextBtnText = document.getElementById('next-stage-btn-text');
+
+      panel.classList.remove('hidden', 'border-emerald-400', 'bg-emerald-500/10', 'border-rose-400', 'bg-rose-500/10');
+
+      if (isCorrect) {
+        panel.classList.add('border-emerald-400', 'bg-emerald-500/10');
+        emoji.textContent = '🎉';
+        heading.textContent = 'Kode Berhasil Terbuka! Jawaban Tepat!';
+        heading.className = 'font-display text-lg sm:text-xl font-bold text-emerald-300';
+        pointsBadge.textContent = `+${pointsEarned} Poin`;
+        pointsBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/25 text-emerald-200 border border-emerald-400/40';
+      } else {
+        panel.classList.add('border-rose-400', 'bg-rose-500/10');
+        emoji.textContent = '💥';
+        heading.textContent = 'Perisai Terkena Benturan! Jawaban Kurang Tepat';
+        heading.className = 'font-display text-lg sm:text-xl font-bold text-rose-300';
+        pointsBadge.textContent = '-1 Perisai 🛡️';
+        pointsBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-rose-500/25 text-rose-200 border border-rose-400/40';
+      }
+
+      expBox.innerHTML = explanationHtml;
+
+      // Tentukan label tombol selanjutnya
+      if (gameState.lives === 0 || gameState.currentStage === 3) {
+        nextBtnText.textContent = 'Lihat Sertifikat & Refleksi';
+      } else {
+        nextBtnText.textContent = `Lanjut ke Stage ${gameState.currentStage + 2}`;
+      }
+    }
+
+    function nextStage() {
+      sfx.click();
+      if (gameState.lives === 0 || gameState.currentStage >= 3) {
+        sfx.victory();
+        renderEndScreen(false);
+        switchScreen('screen-end');
+      } else {
+        loadStage(gameState.currentStage + 1);
+      }
+    }
+
+    // =========================================================================
+    // 7. LAYAR AKHIR & REFLEKSI PEMBELAJARAN
+    // =========================================================================
+    function renderEndScreen(isDirectPreview = false) {
+      const av = AVATARS[gameState.avatarIndex];
+      document.getElementById('end-avatar-icon').textContent = av.icon;
+      document.getElementById('end-avatar-name').textContent = av.name;
+      document.getElementById('end-player-name').textContent = gameState.playerName;
+
+      const totalAnswered = gameState.stageResults.length;
+      const correctCount = gameState.stageResults.filter(r => r.correct).length;
+      const accuracy = totalAnswered > 0 ? Math.round((correctCount / totalAnswered) * 100) : 0;
+
+      document.getElementById('end-score').textContent = gameState.score;
+      document.getElementById('end-accuracy').textContent = isDirectPreview ? '-' : `${accuracy}%`;
+      document.getElementById('end-shields').textContent = `${gameState.lives}/3`;
+
+      const statusPill = document.getElementById('end-status-pill');
+      const rankTitle = document.getElementById('end-rank-title');
+
+      if (isDirectPreview) {
+        statusPill.textContent = 'MODE REFLEKSI MANDIRI';
+        rankTitle.textContent = 'Jurnal Penjelajah Eksponen';
+      } else if (gameState.lives === 0) {
+        statusPill.textContent = 'PERISAI HABIS • COBA LAGI!';
+        statusPill.className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-400/30 mb-1.5';
+        rankTitle.textContent = 'Kadet Pantang Menyerah';
+      } else if (correctCount === 4) {
+        statusPill.textContent = 'MISI SEMPURNA • 4/4 ZONA';
+        statusPill.className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 mb-1.5';
+        rankTitle.textContent = 'Grandmaster Eksponen Galaksi';
+      } else if (correctCount >= 2) {
+        statusPill.textContent = 'MISI BERHASIL';
+        rankTitle.textContent = 'Kapten Penjelajah Pangkat';
+      } else {
+        statusPill.textContent = 'MISI SELESAI';
+        rankTitle.textContent = 'Navigator Muda Aljabar';
+      }
+
+      // Render ringkasan per stage
+      const summaryContainer = document.getElementById('end-stage-summary');
+      summaryContainer.innerHTML = STAGE_META.map((meta, i) => {
+        const res = gameState.stageResults[i];
+        let badge = '<span class="text-xs text-slate-500">Belum dimainkan</span>';
+        let border = 'border-slate-800';
+        if (res) {
+          if (res.correct) {
+            badge = '<span class="text-xs font-bold text-emerald-300">✅ Berhasil</span>';
+            border = 'border-emerald-500/30';
+          } else {
+            badge = '<span class="text-xs font-bold text-rose-300">❌ Perlu Latihan</span>';
+            border = 'border-rose-500/30';
+          }
+        }
+        return `
+          <div class="bg-slate-950/70 border ${border} rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Stage ${i + 1}</div>
+            <div class="font-bold text-xs text-white truncate mt-0.5">${meta.title}</div>
+            <div class="mt-1.5">${badge}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function fillReflectionChip(num, text) {
+      sfx.select();
+      const area = document.getElementById(`refl-${num}`);
+      area.value = text;
+    }
+
+    function copySummaryToClipboard() {
+      sfx.click();
+      const r1 = document.getElementById('refl-1').value.trim() || '(Belum diisi)';
+      const r2 = document.getElementById('refl-2').value.trim() || '(Belum diisi)';
+      const r3 = document.getElementById('refl-3').value.trim() || '(Belum diisi)';
+
+      const correctCount = gameState.stageResults.filter(r => r.correct).length;
+      const summaryText = `=== HASIL MISI EKSPONEN QUEST (KELAS 10) ===
+Nama Penjelajah : ${gameState.playerName}
+Karakter        : ${AVATARS[gameState.avatarIndex].name}
+Total Skor      : ${gameState.score}
+Zona Selesai    : ${correctCount} / 4 Stage
+Sisa Perisai    : ${gameState.lives} / 3
+
+--- REFLEKSI PEMBELAJARAN ---
+1. Membedakan Langkah Penyelesaian:
+${r1}
+
+2. Bagian yang Memerlukan Ketelitian Ekstra:
+${r2}
+
+3. Pemahaman Konsep Pangkat Negatif (1/9 = 3^-2):
+${r3}`;
+
+      // Gunakan textarea sementara + document.execCommand('copy') agar aman di lingkungan iframe
+      const tempInput = document.createElement('textarea');
+      tempInput.value = summaryText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Hasil & Refleksi berhasil disalin ke clipboard!', '📋');
+      } catch (err) {
+        showToast('Gagal menyalin teks secara otomatis.', '⚠️');
+      }
+      document.body.removeChild(tempInput);
+    }
+  </script>
+</body>
+</html>
